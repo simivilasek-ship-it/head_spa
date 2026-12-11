@@ -5,6 +5,7 @@ import { ScrollDrivenScene } from "@/components/ScrollDrivenScene";
 export const metadata: Metadata = {
   title: "Scrolly 3D",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/scrolly-3d/" },
 };
 
 export default function Scrolly3dPage() {

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   // absolute: šablona v layoutu by jinak přidala „| Sarya Head Spa“ podruhé
   title: { absolute: "Ochrana osobních údajů | Sarya Head Spa" },
   description: "Informace o zpracování osobních údajů v Sarya Head Spa Opava.",
+  alternates: { canonical: "/ochrana-osobnich-udaju/" },
 };
 
 export default function PrivacyPage() {

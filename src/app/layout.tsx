@@ -55,7 +55,6 @@ export const metadata: Metadata = {
   keywords,
   authors: [{ name: site.operatorName || site.legalName }],
   creator: site.operatorName || site.legalName,
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
