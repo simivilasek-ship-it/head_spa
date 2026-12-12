@@ -49,12 +49,12 @@ export function Hero() {
             </div>
             <div className="hidden lg:contents">
               <BookingButton
-                tone="light"
+                tone="dark"
                 className="h-[52px] min-h-[52px] w-full px-7 py-3 lg:h-auto lg:min-h-12 lg:w-auto"
               />
               <a
                 href={site.phoneHref}
-                className="btn-press inline-flex h-[52px] min-h-[52px] w-full items-center justify-center rounded-[var(--radius)] border-2 border-ink px-7 py-3 text-[var(--text-sm)] font-semibold tracking-[0.02em] text-ink no-underline transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage lg:h-auto lg:min-h-12 lg:w-auto"
+                className="btn-press inline-flex h-[52px] min-h-[52px] w-full items-center justify-center rounded-[var(--radius)] border-2 border-cream/70 px-7 py-3 text-[var(--text-sm)] font-semibold tracking-[0.02em] text-cream no-underline transition-colors hover:border-cream hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-light lg:h-auto lg:min-h-12 lg:w-auto"
               >
                 Zavolat {phoneDisplay}
               </a>

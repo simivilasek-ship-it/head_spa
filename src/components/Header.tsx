@@ -17,7 +17,6 @@ export function Header() {
   const onHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -27,14 +26,6 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const sync = () => setIsDesktop(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
@@ -69,8 +60,8 @@ export function Header() {
   }, [open, close]);
 
   const solid = scrolled || open || !onHome;
-  /** Na mobilu přes tmavý hero: světlé logo; na desktopu / po scrollu: tmavé. */
-  const lightChrome = onHome && !solid && !isDesktop;
+  /** Přes zelený hero: světlé logo/menu, dokud nescrolluje. */
+  const lightChrome = onHome && !solid;
   const navItems = getNav();
 
   return (
@@ -78,9 +69,7 @@ export function Header() {
       className={`site-bar fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,border-color,color] duration-200 ${
         solid
           ? "border-b border-black/6 bg-cream/92 text-ink shadow-none backdrop-blur-[8px]"
-          : isDesktop
-            ? "border-b border-transparent bg-cream/70 text-ink shadow-none backdrop-blur-[6px]"
-            : "border-b border-transparent bg-transparent text-cream shadow-none"
+          : "border-b border-transparent bg-transparent text-cream shadow-none"
       }`}
     >
       <div className="wrap flex min-h-[var(--header-h)] items-center justify-between gap-4 py-2">
@@ -103,7 +92,11 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={hrefFor(item.href, onHome)}
-                  className="rounded-lg px-3 py-2 text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink no-underline transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+                  className={`rounded-lg px-3 py-2 text-[0.9375rem] font-semibold tracking-[-0.01em] no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage ${
+                    lightChrome
+                      ? "text-cream hover:bg-cream/10"
+                      : "text-ink hover:bg-ink/5"
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -112,11 +105,19 @@ export function Header() {
             <li className="ml-2">
               <a
                 href={site.phoneHref}
-                className="nav-cta btn-press inline-flex items-center gap-2 rounded-[var(--radius)] bg-forest px-4 py-2.5 text-[0.9375rem] font-semibold text-cream no-underline shadow-[0_6px_18px_rgba(52,68,58,0.28)] transition-colors hover:bg-forest-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+                className={`nav-cta btn-press inline-flex items-center gap-2 rounded-[var(--radius)] px-4 py-2.5 text-[0.9375rem] font-semibold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage ${
+                  lightChrome
+                    ? "bg-cream text-forest shadow-[0_6px_18px_rgba(20,28,24,0.25)] hover:bg-mist"
+                    : "bg-forest text-cream shadow-[0_6px_18px_rgba(52,68,58,0.28)] hover:bg-forest-hover"
+                }`}
               >
                 <PhoneIcon />
                 <span>Zavolat</span>
-                <span className="hidden font-semibold text-cream/85 xl:inline">
+                <span
+                  className={`hidden font-semibold xl:inline ${
+                    lightChrome ? "text-forest/80" : "text-cream/85"
+                  }`}
+                >
                   {phoneDisplay}
                 </span>
               </a>

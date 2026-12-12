@@ -507,8 +507,8 @@ a {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    background: var(--cream);
-    color: var(--ink);
+    background: var(--forest);
+    color: var(--cream);
     padding-top: 6rem;
   }
 
@@ -529,10 +529,20 @@ a {
     );
   }
 
+  /* zelený filtr přes fotku i na desktopu */
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: rgb(var(--hero-green) / 0.72);
+  }
+
   .hero-photo,
   .hero-media img {
     object-position: center 35%;
-    filter: none;
+    filter: brightness(0.88) contrast(0.96) saturate(0.9);
   }
 
   .hero-shell {
@@ -547,7 +557,6 @@ a {
   }
 
   .hero-kicker {
-    color: var(--forest);
     letter-spacing: 0.12em;
   }
 
@@ -555,8 +564,6 @@ a {
     margin-top: 0.625rem;
     font-size: clamp(2.25rem, 4.4vw, 3.625rem);
     line-height: 1.12;
-    color: var(--ink);
-    text-shadow: none;
   }
 
   .hero-subtitle {
@@ -564,7 +571,6 @@ a {
     max-width: 480px;
     font-size: clamp(0.95rem, 1.6vw, 1.125rem);
     line-height: 1.6;
-    color: rgb(38 48 42 / 0.8);
   }
 
   .hero-actions {
@@ -581,19 +587,10 @@ a {
 
   .hero-facts li {
     font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--ink);
-    text-shadow: none;
-  }
-
-  .hero-fact-label {
-    font-weight: 500;
-    color: rgb(38 48 42 / 0.7);
   }
 
   .hero-tick {
-    border: 1.5px solid var(--ink);
-    color: var(--ink);
+    border-width: 1.5px;
     font-size: 10px;
   }
 }
