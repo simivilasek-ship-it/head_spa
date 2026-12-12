@@ -10,6 +10,8 @@ function hrefFor(linkHref: string, onHome: boolean) {
   return onHome ? linkHref : `/${linkHref}`;
 }
 
+const phoneDisplay = site.phone.replace(/^\+420\s*/, "");
+
 export function Header() {
   const pathname = usePathname();
   const onHome = pathname === "/";
@@ -61,103 +63,112 @@ export function Header() {
   const navItems = getNav();
 
   return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-300 ${
-          solid
-            ? "border-b border-forest/8 bg-cream text-ink shadow-[0_8px_24px_rgba(52,68,58,0.07)]"
-            : "bg-transparent text-cream shadow-none"
-        }`}
-      >
-        <nav
-          aria-label="Hlavní navigace"
-          className="wrap flex h-[var(--header-h)] items-center justify-between gap-4"
+    <header
+      className={`site-bar fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,box-shadow,backdrop-filter,border-color] duration-200 ${
+        solid
+          ? "border-b border-black/6 bg-cream/92 shadow-none backdrop-blur-[8px]"
+          : "border-b border-transparent bg-cream/70 shadow-none backdrop-blur-[6px]"
+      }`}
+    >
+      <div className="wrap flex min-h-[var(--header-h)] items-center justify-between gap-4 py-2">
+        <a
+          href={onHome ? "#uvod" : "/"}
+          className="shrink-0"
+          aria-label={site.name}
+          onClick={close}
         >
-          <a
-            href={onHome ? "#uvod" : "/"}
-            className="shrink-0"
-            aria-label={site.name}
-            onClick={close}
-          >
-            <Logo size={64} showWordmark tone={solid ? "dark" : "light"} />
-          </a>
+          <Logo size={64} showWordmark tone="dark" />
+        </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Hlavní navigace" className="hidden md:block">
+          <ul className="flex items-center gap-0.5">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a
                   href={hrefFor(item.href, onHome)}
-                  className="text-[var(--text-sm)] font-medium tracking-[0.01em] opacity-85 transition hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+                  className="rounded-lg px-3 py-2 text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink no-underline transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
-          </ul>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden md:block">
-              {/* nad fotkou i po scrollu stejné krémové CTA jako v hero */}
-              <BookingButton
-                tone="dark"
-                className={
-                  solid
-                    ? "ring-1 ring-forest/20 shadow-sm shadow-forest/10"
-                    : undefined
-                }
-              />
-            </div>
-            <button
-              ref={toggleRef}
-              type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-current/30 md:hidden"
-              aria-expanded={open}
-              aria-controls={menuId}
-              aria-label={open ? "Zavřít menu" : "Otevřít menu"}
-              onClick={() => setOpen((value) => !value)}
-            >
-              <HamburgerIcon open={open} />
-            </button>
-          </div>
-        </nav>
-
-        <div
-          ref={menuRef}
-          id={menuId}
-          className={`border-t border-sage/15 bg-cream md:hidden ${open ? "block" : "hidden"}`}
-          role={open ? "dialog" : undefined}
-          aria-modal={open ? true : undefined}
-          aria-label={open ? "Mobilní menu" : undefined}
-        >
-          <ul className="wrap flex flex-col py-3">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={hrefFor(item.href, onHome)}
-                  className="block rounded-lg px-3 py-3 text-[var(--text-base)] font-medium text-ink hover:bg-mist"
-                  onClick={close}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-            <li className="pt-2">
-              <BookingButton className="w-full" tone="light" onClick={close} />
-            </li>
-            <li className="pt-1">
+            <li className="ml-2">
               <a
                 href={site.phoneHref}
-                className="flex min-h-11 items-center justify-center rounded-[var(--radius)] border border-forest/20 px-4 py-3 text-[var(--text-sm)] font-semibold text-forest transition-colors hover:bg-mist"
-                onClick={close}
+                className="nav-cta btn-press inline-flex items-center gap-2 rounded-[var(--radius)] bg-forest px-4 py-2.5 text-[0.9375rem] font-semibold text-cream no-underline shadow-[0_6px_18px_rgba(52,68,58,0.28)] transition-colors hover:bg-forest-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
               >
-                Zavolat {site.phone}
+                <PhoneIcon />
+                <span>Zavolat</span>
+                <span className="hidden font-semibold text-cream/85 xl:inline">
+                  {phoneDisplay}
+                </span>
               </a>
             </li>
           </ul>
-        </div>
-      </header>
+        </nav>
 
-    </>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-ink/20 text-ink md:hidden"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-label={open ? "Zavřít menu" : "Otevřít menu"}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <HamburgerIcon open={open} />
+        </button>
+      </div>
+
+      <div
+        ref={menuRef}
+        id={menuId}
+        className={`border-t border-sage/15 bg-cream md:hidden ${open ? "block" : "hidden"}`}
+        role={open ? "dialog" : undefined}
+        aria-modal={open ? true : undefined}
+        aria-label={open ? "Mobilní menu" : undefined}
+      >
+        <ul className="wrap flex flex-col py-3">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <a
+                href={hrefFor(item.href, onHome)}
+                className="block rounded-lg px-3 py-3 text-[var(--text-base)] font-semibold text-ink hover:bg-mist"
+                onClick={close}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-2">
+            <BookingButton className="w-full" tone="light" onClick={close} />
+          </li>
+          <li className="pt-1">
+            <a
+              href={site.phoneHref}
+              className="flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius)] border border-forest/20 px-4 py-3 text-[var(--text-sm)] font-semibold text-forest transition-colors hover:bg-mist"
+              onClick={close}
+            >
+              <PhoneIcon />
+              Zavolat {phoneDisplay}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </header>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className="h-4 w-4 shrink-0"
+      fill="currentColor"
+    >
+      <path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02l-2.2 2.2Z" />
+    </svg>
   );
 }
 
