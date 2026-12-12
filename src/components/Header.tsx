@@ -17,6 +17,7 @@ export function Header() {
   const onHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -26,6 +27,14 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
@@ -60,14 +69,18 @@ export function Header() {
   }, [open, close]);
 
   const solid = scrolled || open || !onHome;
+  /** Na mobilu přes tmavý hero: světlé logo; na desktopu / po scrollu: tmavé. */
+  const lightChrome = onHome && !solid && !isDesktop;
   const navItems = getNav();
 
   return (
     <header
-      className={`site-bar fixed inset-x-0 top-0 z-50 text-ink transition-[background-color,box-shadow,backdrop-filter,border-color] duration-200 ${
+      className={`site-bar fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter,border-color,color] duration-200 ${
         solid
-          ? "border-b border-black/6 bg-cream/92 shadow-none backdrop-blur-[8px]"
-          : "border-b border-transparent bg-cream/70 shadow-none backdrop-blur-[6px]"
+          ? "border-b border-black/6 bg-cream/92 text-ink shadow-none backdrop-blur-[8px]"
+          : isDesktop
+            ? "border-b border-transparent bg-cream/70 text-ink shadow-none backdrop-blur-[6px]"
+            : "border-b border-transparent bg-transparent text-cream shadow-none"
       }`}
     >
       <div className="wrap flex min-h-[var(--header-h)] items-center justify-between gap-4 py-2">
@@ -77,10 +90,14 @@ export function Header() {
           aria-label={site.name}
           onClick={close}
         >
-          <Logo size={64} showWordmark tone="dark" />
+          <Logo
+            size={64}
+            showWordmark
+            tone={lightChrome ? "light" : "dark"}
+          />
         </a>
 
-        <nav aria-label="Hlavní navigace" className="hidden md:block">
+        <nav aria-label="Hlavní navigace" className="hidden lg:block">
           <ul className="flex items-center gap-0.5">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -110,7 +127,9 @@ export function Header() {
         <button
           ref={toggleRef}
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-ink/20 text-ink md:hidden"
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-[10px] border lg:hidden ${
+            lightChrome ? "border-cream/40 text-cream" : "border-ink/20 text-ink"
+          }`}
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={open ? "Zavřít menu" : "Otevřít menu"}
@@ -123,7 +142,7 @@ export function Header() {
       <div
         ref={menuRef}
         id={menuId}
-        className={`border-t border-sage/15 bg-cream md:hidden ${open ? "block" : "hidden"}`}
+        className={`border-t border-sage/15 bg-cream lg:hidden ${open ? "block" : "hidden"}`}
         role={open ? "dialog" : undefined}
         aria-modal={open ? true : undefined}
         aria-label={open ? "Mobilní menu" : undefined}
