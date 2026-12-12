@@ -38,26 +38,27 @@ export function Hero() {
           </p>
 
           <div className="hero-enter hero-enter-4 hero-actions">
-            <BookingButton
-              tone="dark"
-              className="hero-booking-mobile px-7 py-3.5 lg:hidden"
-            />
-            <BookingButton
-              tone="light"
-              className="hero-booking-desktop hidden h-[52px] min-h-[52px] w-full px-7 py-3 lg:inline-flex lg:h-auto lg:min-h-12 lg:w-auto"
-            />
-            <a
-              href="#procedury"
-              className="btn-press hero-cta-cenik inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius)] border border-cream/60 bg-transparent px-7 py-3.5 text-[var(--text-sm)] font-semibold tracking-[0.02em] text-cream no-underline transition-colors hover:border-cream hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-light lg:hidden"
-            >
-              {copy.hero.ctaSecondary} →
-            </a>
-            <a
-              href={site.phoneHref}
-              className="btn-press hero-cta-call hidden h-[52px] min-h-[52px] w-full items-center justify-center rounded-[var(--radius)] border-2 border-ink px-7 py-3 text-[var(--text-sm)] font-semibold tracking-[0.02em] text-ink no-underline transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage lg:inline-flex lg:h-auto lg:min-h-12 lg:w-auto"
-            >
-              Zavolat {phoneDisplay}
-            </a>
+            <div className="contents lg:hidden">
+              <BookingButton tone="dark" className="px-7 py-3.5" />
+              <a
+                href="#procedury"
+                className="btn-press inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius)] border border-cream/60 bg-transparent px-7 py-3.5 text-[var(--text-sm)] font-semibold tracking-[0.02em] text-cream no-underline transition-colors hover:border-cream hover:bg-cream/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-light"
+              >
+                {copy.hero.ctaSecondary} →
+              </a>
+            </div>
+            <div className="hidden lg:contents">
+              <BookingButton
+                tone="light"
+                className="h-[52px] min-h-[52px] w-full px-7 py-3 lg:h-auto lg:min-h-12 lg:w-auto"
+              />
+              <a
+                href={site.phoneHref}
+                className="btn-press inline-flex h-[52px] min-h-[52px] w-full items-center justify-center rounded-[var(--radius)] border-2 border-ink px-7 py-3 text-[var(--text-sm)] font-semibold tracking-[0.02em] text-ink no-underline transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage lg:h-auto lg:min-h-12 lg:w-auto"
+              >
+                Zavolat {phoneDisplay}
+              </a>
+            </div>
           </div>
 
           <ul aria-label="Základní informace" className="hero-enter hero-enter-5 hero-facts">
