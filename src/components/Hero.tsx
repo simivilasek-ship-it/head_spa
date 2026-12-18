@@ -27,17 +27,17 @@ export function Hero() {
 
       <div className="hero-shell">
         <div className="hero-copy">
-          <p className="hero-enter hero-enter-1 hero-kicker kicker">
+          <p className="hero-kicker kicker">
             {copy.hero.kicker}
           </p>
-          <h1 id="hero-heading" className="hero-enter hero-enter-2 hero-title">
+          <h1 id="hero-heading" className="hero-title">
             {copy.hero.title}
           </h1>
-          <p className="hero-enter hero-enter-3 hero-subtitle">
+          <p className="hero-subtitle">
             {copy.hero.subtitle}
           </p>
 
-          <div className="hero-enter hero-enter-4 hero-actions">
+          <div className="hero-actions">
             <div className="contents lg:hidden">
               <BookingButton tone="dark" className="px-7 py-3.5" />
               <a
@@ -61,7 +61,7 @@ export function Hero() {
             </div>
           </div>
 
-          <ul aria-label="Základní informace" className="hero-enter hero-enter-5 hero-facts">
+          <ul aria-label="Základní informace" className="hero-facts">
             {facts.map((item) => (
               <li key={`${item.value}-${item.label}`}>
                 <span className="hero-tick" aria-hidden>

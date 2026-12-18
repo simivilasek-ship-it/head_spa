@@ -4,8 +4,8 @@
  */
 export const images = {
   hero: {
-    src: "/images/hero.jpg",
-    alt: "Lehátko s umyvadlem u okna v salonu Sarya Head Spa",
+    src: "/images/gallery-2.jpg",
+    alt: "Proudy vody nad umyvadlem v salonu Sarya Head Spa",
   },
   about: {
     src: "/images/about.jpg",

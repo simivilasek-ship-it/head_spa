@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Gelasio } from "next/font/google";
 import { CustomCursor } from "@/components/CustomCursor";
 import { JsonLd } from "@/components/JsonLd";
-import { Preloader } from "@/components/Preloader";
 import { site } from "@/lib/content";
 import { images } from "@/lib/images";
 import "./globals.css";
@@ -145,12 +144,11 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "if(location.protocol==='http:'&&/^(www\\.)?sarya-headspa\\.cz$/i.test(location.hostname)){location.replace('https://'+location.host+location.pathname+location.search+location.hash)}document.documentElement.classList.add('js');try{if(sessionStorage.getItem('sarya_has_loaded')){document.documentElement.dataset.saryaLoaded='1'}else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('preloader-pending')}}catch(e){}",
+              "if(location.protocol==='http:'&&/^(www\\.)?sarya-headspa\\.cz$/i.test(location.hostname)){location.replace('https://'+location.host+location.pathname+location.search+location.hash)}document.documentElement.classList.add('js');",
           }}
         />
       </head>
       <body className="flex min-h-full flex-col bg-cream text-ink">
-        <Preloader />
         <JsonLd />
         <CustomCursor />
         {children}
