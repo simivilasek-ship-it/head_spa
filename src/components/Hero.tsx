@@ -17,7 +17,7 @@ export function Hero() {
           src={images.hero.src}
           alt={images.hero.alt}
           priority
-          sizes="(min-width: 1024px) 55vw, 100vw"
+          sizes="(min-width: 2000px) 68vw, (min-width: 1024px) 55vw, 100vw"
           quality={100}
           className="hero-photo object-cover"
         />

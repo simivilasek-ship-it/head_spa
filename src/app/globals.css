@@ -471,7 +471,7 @@ a {
 
 @media (min-width: 1024px) {
   .hero {
-    min-height: clamp(720px, 100svh, 920px);
+    min-height: 100svh;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
@@ -565,6 +565,45 @@ a {
   .hero-tick {
     border-width: 1.5px;
     font-size: 10px;
+  }
+}
+
+/* Ultra-wide: hero a hlavička přes celou šířku, bez prázdného zeleného okraje. */
+@media (min-width: 2000px) {
+  .site-bar > .wrap {
+    max-width: none;
+    padding-inline: clamp(3.5rem, 5vw, 6.5rem);
+  }
+
+  .hero-media {
+    width: 68%;
+    --hero-fade: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(0 0 0 / 0.03) 5%,
+      rgb(0 0 0 / 0.12) 11%,
+      rgb(0 0 0 / 0.32) 18%,
+      rgb(0 0 0 / 0.58) 25%,
+      rgb(0 0 0 / 0.82) 32%,
+      rgb(0 0 0 / 0.95) 38%,
+      #000 44%
+    );
+  }
+
+  .hero-shell {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding-inline: clamp(3.5rem, 5vw, 6.5rem);
+  }
+
+  .hero-copy {
+    width: min(36rem, 32vw);
+    max-width: 36rem;
+  }
+
+  .hero-subtitle {
+    max-width: 32rem;
   }
 }
 
